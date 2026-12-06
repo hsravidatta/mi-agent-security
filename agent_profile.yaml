@@ -1,7 +1,7 @@
 # Agent profile: owned by SecOps. The MI platform pins this repo at a tagged version.
 name: "Northwind Security Agent"
 lob: security
-version: 0.1.0
+version: 0.2.0
 port: 8503
 owner_group: SecOps
 description: "Looks for security signals (EDR, proxy denials, IAM, phishing) and rules security causes in or out."
@@ -11,5 +11,5 @@ skills:
     description: "Gather security evidence through the governed MI tool API and return a structured finding."
     tags: ['security', 'soc', 'edr']
 # Read-only tools this agent uses. The platform enforces its own allow-list (mi/tools/registry.py POLICY).
-tools: ['opsramp.alerts', 'sn.incident.get']
+tools: ['opsramp.alerts', 'sn.itom.alerts', 'splunk.search', 'sn.incident.get']
 autonomy: read-only        # tier 0; remediation is proposed, never executed by LOB agents
